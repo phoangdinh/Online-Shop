@@ -47,7 +47,6 @@ flowchart TD
 | Customer removes the final cart item | View cart | Show the empty-cart state and make checkout unavailable. | AC-5.2.8 |
 | Customer refreshes the page with cart items | Reload application | Restore the same cart items and quantities. | AC-5.2.7 |
 | No product data is available | Open product list | Show the product-list empty state. | AC-5.1.3 |
-| A product becomes unavailable after it is in the cart | Continue normal journey | No special handling is required for the workshop MVP. | BR-5.1.1 |
 
 ## Error and Validation Paths
 

@@ -23,7 +23,7 @@ As a Customer, I want to browse available products, so that I can choose product
 | Product identifier | Identifies the selected product for cart actions. |
 | Product name | Lets the customer recognise the product. |
 | Product price | Lets the customer assess the product before adding it to the cart. |
-| Availability status | Informs the customer whether the product is available; it is display-only in this MVP. |
+| Availability status | Shows that the seeded MVP product is available to add to the cart. |
 
 **Acceptance Criteria**
 
@@ -33,15 +33,15 @@ As a Customer, I want to browse available products, so that I can choose product
 
 **Business Rules**
 
-- BR-5.1.1 - Product availability is informational only; no special handling is required when a product becomes unavailable after it has been added to the cart.
-- BR-5.1.2 - Product detail pages, searching, filtering, sorting, recommendations, reviews, and wishlists are not part of this story.
+- BR-5.1.1 - All seeded MVP products are available to add to the cart.
+- BR-5.1.2 - The MVP does not require special handling when a product becomes unavailable after it has been added to the cart.
+- BR-5.1.3 - Product detail pages, searching, filtering, sorting, recommendations, reviews, and wishlists are not part of this story.
 
 **Important Edge Cases**
 
 | Scenario | Expected Behaviour |
 |---|---|
 | No products are available | Show the empty-state message and no product rows. |
-| A product becomes unavailable after being added to the cart | No special cart behavior is required for the workshop MVP. |
 
 **Dependencies**
 
@@ -153,7 +153,7 @@ As a Customer, I want to provide my checkout details and place an order, so that
 
 ## Out of Scope
 
-- Product detail pages, image galleries, search, filters, sorting, recommendations, reviews, and wishlists.
+- Product detail pages, image galleries, search, filters, sorting, recommendations, reviews, wishlists, and unavailable-product behavior before add-to-cart.
 - Product, category, and inventory administration.
 - Customer accounts, authentication, profiles, and order history.
 - Payment processing, tax, shipping calculation, coupons, discounts, and notifications.

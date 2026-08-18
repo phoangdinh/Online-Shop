@@ -33,6 +33,7 @@ The MVP contains exactly three core features.
 - Each cart item quantity must be a whole number from 1 through 100.
 - The cart must persist when the customer refreshes the page.
 - After a successful order placement, the cart is cleared and a small success popup is shown.
+- All seeded MVP products are available to add to the cart.
 - The MVP does not require special handling when a product becomes unavailable after it has been added to the cart.
 
 ## Out of Scope

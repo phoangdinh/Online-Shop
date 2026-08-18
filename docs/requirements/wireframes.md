@@ -10,7 +10,7 @@ These desktop ASCII wireframes represent the approved three-feature workshop MVP
 
 **User actions:** View product information, add a product, and open the cart.
 
-**Data displayed:** Product name, price, and availability.
+**Data displayed:** Product name, price, and availability. All seeded MVP products are available.
 
 **Navigation:** This is the entry screen. Add to Cart updates the cart; Cart opens Shopping Cart.
 
