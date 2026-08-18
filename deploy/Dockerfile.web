@@ -1,0 +1,29 @@
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+
+COPY Online-Shop.sln ./
+COPY src/OnlineShop.Domain/*.csproj src/OnlineShop.Domain/
+COPY src/OnlineShop.Application/*.csproj src/OnlineShop.Application/
+COPY src/OnlineShop.Infrastructure/*.csproj src/OnlineShop.Infrastructure/
+COPY src/OnlineShop.Web/*.csproj src/OnlineShop.Web/
+RUN dotnet restore src/OnlineShop.Web/OnlineShop.Web.csproj
+
+COPY src/ src/
+RUN dotnet publish src/OnlineShop.Web/OnlineShop.Web.csproj -c Release -o /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS runtime
+WORKDIR /app
+
+RUN adduser --disabled-password --gecos "" --uid 5678 appuser \
+ && chown -R appuser /app
+USER appuser
+
+COPY --from=build /app/publish .
+
+ENV ASPNETCORE_HTTP_PORTS=8080
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+  CMD wget -qO- http://localhost:8080/health || exit 1
+
+ENTRYPOINT ["dotnet", "OnlineShop.Web.dll"]
